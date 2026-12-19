@@ -42,11 +42,11 @@ BuildBarracks=TDHAND
 WoodCrate=Veteran
 
 [E1]
-Name=Пулметёчик;Minigunner
+Name=Пулемётчик;Minigunner
 Prerequisite=TDPYLE
 
 [E1NOD]
-Name=Пулметёчик;Minigunner
+Name=Пулемётчик;Minigunner
 Prerequisite=TDHAND
 
 [E2]
