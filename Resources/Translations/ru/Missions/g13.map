@@ -37,7 +37,7 @@ TiberiumDeathToVisceroid=yes
 [APACHE]
 ROT=5
 Cost=1000
-Name=Десантный Корбаль;Orca Dropship
+Name=Десантный Корабль;Orca Dropship
 Armor=heavy
 Image=DSHP
 Owner=GDI
@@ -246,7 +246,7 @@ Name=Клетка;Cages
 Insignificant=no
 
 [CA0013]
-Name=Перерабатывающее Оборудовние;Refining Machinery
+Name=Перерабатывающее Оборудование;Refining Machinery
 Insignificant=no
 
 [CA0015]
@@ -300,7 +300,7 @@ Strength=999999
 
 [CYBORG]
 Cost=2500
-Name=Западная Бронетанковая Поддержка;East Armor Support
+Name=Восточная Бронетанковая Поддержка;East Armor Support
 Image=DSHP
 Sight=0
 Selectable=no
@@ -311,7 +311,7 @@ InvisibleInGame=yes
 
 [CYCCANN]
 Cost=2500
-Name=Восточная Бронетанковая Поддержка;West Armor Support
+Name=Западная Бронетанковая Поддержка;West Armor Support
 Image=DSHP
 Sight=0
 Selectable=no
