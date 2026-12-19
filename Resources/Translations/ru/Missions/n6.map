@@ -205,7 +205,7 @@ Immune=yes
 LegalTarget=no
 
 [CA0016]
-Name=Обрудование;Machinery
+Name=Оборудование;Machinery
 
 [CITY41]
 Bib=yes
