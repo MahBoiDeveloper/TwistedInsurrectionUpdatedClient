@@ -30,7 +30,7 @@ jobs:
         robocopy . ${{ env.BUILD_PATH }} /E /XJ /R:2 /W:1 /NFL /NDL /NP /XF '.*' '*.md' /XD '.*'
         exit 0
 
-    - name: Archive Client
+    - name: Archive and Upload Client
       shell: pwsh
       env:
         GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
@@ -47,8 +47,6 @@ jobs:
         # Keep the client files at the archive root for VersionWriter.
         7z a -t7z -mx=9 -m0=lzma2 -ms=on -r -- ../${{ env.ARCHIVE_NAME }} ${{ env.BUILD_PATH }}/*
 
-    - name: Upload Client
-      shell: pwsh
-      run: |
         # Attach the archive to the published release.
         gh release upload '${{ github.event.release.tag_name }}' ../${{ env.ARCHIVE_NAME }} --repo ${{ github.repository }}
+        
