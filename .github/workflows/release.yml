@@ -9,8 +9,12 @@ permissions:
 
 concurrency: archive-release-${{ github.event.release.id }}
 
+env:
+  BUILD_PATH: ../build
+  ARCHIVE_NAME: TIClient.7z
+
 jobs:
-  archive-release:
+  release-build:
     runs-on: windows-2022
 
     steps:
@@ -23,29 +27,28 @@ jobs:
       shell: pwsh
       run: |
         # Copy the client files without repository metadata and Markdown files.
-        robocopy . ./build /E /XJ /R:2 /W:1 /NFL /NDL /NP /XF '.*' '*.md' /XD '.*'
+        robocopy . ${{ env.BUILD_PATH }} /E /XJ /R:2 /W:1 /NFL /NDL /NP /XF '.*' '*.md' /XD '.*'
+        exit 0
 
-    - name: Archive and Upload Client
+    - name: Archive Client
       shell: pwsh
       env:
         GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
       run: |
-        # General variables
-        $releaseTag  = '${{ github.event.release.tag_name }}'
-        $archiveTag  = $releaseTag -replace '[^a-zA-Z0-9._-]', '-'
-        $archivePath = "TIClient-$archiveTag.7z"
-
         # The update server expects exactly one .7z archive per release.
-        $assets   = gh release view $releaseTag --repo ${{ env.GITHUB_REPOSITORY }} --json assets --jq '.assets[].name'
+        $assets   = gh release view '${{ github.event.release.tag_name }}' --repo ${{ github.repository }} --json assets --jq '.assets[].name'
         $archives = @($assets | Where-Object { $_ -like '*.7z' })
         if ($archives.Count -gt 0)
         {
-          echo "Release $releaseTag already contains a .7z archive. Skip uploading."
+          echo "Release '${{ github.event.release.tag_name }}' already contains a .7z archive. Skip uploading."
           exit 0
         }
 
         # Keep the client files at the archive root for VersionWriter.
-        7z a -t7z -mx=9 -m0=lzma2 -ms=on -r -- $archivePath ./build/*
+        7z a -t7z -mx=9 -m0=lzma2 -ms=on -r -- ../${{ env.ARCHIVE_NAME }} ${{ env.BUILD_PATH }}/*
 
+    - name: Upload Client
+      shell: pwsh
+      run: |
         # Attach the archive to the published release.
-        gh release upload $releaseTag $archivePath --repo ${{ env.GITHUB_REPOSITORY }}
+        gh release upload '${{ github.event.release.tag_name }}' ../${{ env.ARCHIVE_NAME }} --repo ${{ github.repository }}
